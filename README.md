@@ -5,12 +5,12 @@ and nightly builds. Each one installs on its own.
 
 ## Extensions
 
-| Extension | What it does |
-|---|---|
-| [`t3-feierabend`](https://github.com/faetschi/t3-feierabend) | Shows the next two departures for up to four Vienna tram, U-Bahn or bus lines in T3 Code. Updates every five seconds. |
+| Extension | What it does | Preview |
+|---|---|---|
+| [`t3-feierabend`](https://github.com/faetschi/t3-feierabend) | Shows the next two departures for up to four Vienna tram, U-Bahn or bus lines in T3 Code. Updates every five seconds. | <img src="assets/t3-feierabend.png" width="180" alt="t3-feierabend in the bottom-right corner of a T3 Code chat"> |
 
 More extensions go in [`extensions/`](extensions/), whether they live in this
-repo or their own.
+repo or their own. Screenshots go in [`assets/`](assets/).
 
 ## Install
 
