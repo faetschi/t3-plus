@@ -7,7 +7,7 @@ and nightly builds. Each one installs on its own.
 
 | Extension | What it does |
 |---|---|
-| [`t3-feierabend`](https://github.com/faetschi/t3-feierabend) | Shows the next two departures for up to four Vienna tram, U-Bahn or bus lines in T3 Code. Updates every five seconds. |
+| [`🚌 t3-feierabend`](https://github.com/faetschi/t3-feierabend) | Shows the next two departures for up to four Vienna tram, U-Bahn or bus lines in T3 Code. Updates every five seconds. |
 
 More extensions go in [`extensions/`](extensions/), whether they live in this
 repo or their own.
