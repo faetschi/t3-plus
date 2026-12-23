@@ -2,7 +2,9 @@
 
 A river city at night, seen from a hillside, in muted coloured lights. Buttons, panels and sidebar stay neutral grey. Dark mode only. Web and desktop only.
 
-![Mountain City](preview.png)
+![Mountain City, new thread](preview.png)
+
+![Mountain City, in a chat](preview-chat.png)
 
 ## Install
 

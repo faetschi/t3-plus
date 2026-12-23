@@ -2,7 +2,9 @@
 
 Terracotta desert dunes and a soft sun on warm paper. Light mode only. Web and desktop only.
 
-![Paper Dunes](preview.png)
+![Paper Dunes, new thread](preview.png)
+
+![Paper Dunes, in a chat](preview-chat.png)
 
 ## Install
 

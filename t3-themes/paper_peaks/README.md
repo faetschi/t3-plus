@@ -2,7 +2,9 @@
 
 A snow-capped mountain above a sea of clouds, indigo and rose on cool paper. Buttons, panels and sidebar stay neutral grey. Light mode only. Web and desktop only.
 
-![Paper Peaks](preview.png)
+![Paper Peaks, new thread](preview.png)
+
+![Paper Peaks, in a chat](preview-chat.png)
 
 ## Install
 

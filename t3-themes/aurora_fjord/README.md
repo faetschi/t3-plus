@@ -2,7 +2,9 @@
 
 Green to violet northern lights over dark ridges. Buttons, panels and sidebar stay neutral grey. Dark mode only. Web and desktop only.
 
-![Aurora Fjord](preview.png)
+![Aurora Fjord, new thread](preview.png)
+
+![Aurora Fjord, in a chat](preview-chat.png)
 
 ## Install
 

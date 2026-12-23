@@ -2,7 +2,9 @@
 
 Map contour lines, lime on forest green. Buttons, panels and sidebar stay neutral grey. Dark mode only. Web and desktop only.
 
-![Topo Forest](preview.png)
+![Topo Forest, new thread](preview.png)
+
+![Topo Forest, in a chat](preview-chat.png)
 
 ## Install
 

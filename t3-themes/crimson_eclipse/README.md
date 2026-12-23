@@ -2,7 +2,9 @@
 
 A solar eclipse over wind-blown desert dunes. Buttons, panels and sidebar stay neutral grey. Dark mode only. Web and desktop only.
 
-![Crimson Eclipse](preview.png)
+![Crimson Eclipse, new thread](preview.png)
+
+![Crimson Eclipse, in a chat](preview-chat.png)
 
 ## Install
 

@@ -2,7 +2,9 @@
 
 Map contour lines, ice blue on midnight blue. Buttons, panels and sidebar stay neutral grey. Dark mode only. Web and desktop only.
 
-![Topo Midnight](preview.png)
+![Topo Midnight, new thread](preview.png)
+
+![Topo Midnight, in a chat](preview-chat.png)
 
 ## Install
 

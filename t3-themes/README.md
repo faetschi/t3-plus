@@ -15,7 +15,7 @@ Themes for T3 Code. Each theme is a folder with its theme `.json` and the `.png`
 | [Paper Dunes](paper_dunes/) | Terracotta desert dunes and a soft sun on warm paper. Light theme. | <img src="paper_dunes/preview.png" width="360" alt="Paper Dunes"> |
 | [Paper Peaks](paper_peaks/) | A snow-capped mountain above a sea of clouds, indigo and rose on cool paper. Light theme. | <img src="paper_peaks/preview.png" width="360" alt="Paper Peaks"> |
 
-Previews are mock-ups rendered with each theme's own CSS and colours.
+Previews are screenshots from T3 Code. Each theme's folder also shows it in a chat.
 
 ## Make a background for any theme
 
