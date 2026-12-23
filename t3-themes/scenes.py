@@ -259,44 +259,6 @@ def mountain_city(x, y):
     return tone, grey + (ink - grey) * .90            # muted, so the chat stays the focus
 
 
-def pines(x, y):
-    rng = np.random.default_rng(5)
-    h, w = x.shape
-    d = np.hypot(x - .85, y - .385)
-    mist = fbm(x * 3 + 2 * fbm(x * 4, y * 8), y * 12)
-    tone = np.where(d < .034, .62 + .3 * fbm(x * 45, y * 45), .26 * np.exp(-np.maximum(d - .034, 0) / .05))
-    tone = np.maximum(tone, .30 * smooth(.40, .75, mist) * np.exp(-np.abs(y - .28) / .05))
-    ink = ramp(np.clip(d / .12, 0, 1), "#e9eee6", "#a9bcbc")
-    sizes = (.060, .100, .165, .250)
-    for i, size in enumerate(sizes):                  # back to front, each tree lit from the moon's side
-        ridge = (.235, .170, .090, -.005)[i] + .030 * (fbm(x[0] * 4 + i * 7, x[0] * 0 + i, 3) - .5)
-        ridge = ridge + .040 * smooth(.18, .48, np.abs(x[0] - .5))
-        depth = np.maximum(ridge[None, :] - y, 0)
-        ground = y < ridge[None, :]
-        tone = np.where(ground, .02, tone)
-        shade = ramp(np.array(i / 3), "#7f9a9a", "#9db8b2", "#c3d6cc")
-        ink = pick(ground, shade, ink)
-        at = -size * .1
-        while at < 1 + size * .1:
-            tall = size * rng.uniform(.45, 1)
-            foot = ridge[int(np.clip(at, 0, .9999) * w)] - .012
-            c0, c1 = (int(np.clip(at + k * tall, 0, 1) * w) for k in (-.25, .25))
-            r0, r1 = max(int(h - (foot + tall) * w), 0), min(int(h - foot * w), h)
-            t = (1 - (y[r0:r1, :1] - foot) / tall).clip(0, 1)  # 0 at the tip, 1 at the foot
-            tier = (t ** .8 * 9) % 1                   # drooping branch tiers
-            half = .004 + .19 * t * (.40 + .60 * tier)
-            u = (x[r0:r1, c0:c1] - at) / tall / half   # -1 to 1 across the branches
-            tree = np.abs(u) < 1
-            light = (.18, .30, .52, .90)[i] * (.15 + .85 * tier ** 1.5) * (.35 + .65 * smooth(-.8, .9, u))
-            tone[r0:r1, c0:c1] = np.where(tree, light, tone[r0:r1, c0:c1])
-            ink[r0:r1, c0:c1] = pick(tree, shade, ink[r0:r1, c0:c1])
-            at += tall * rng.uniform(.22, .60)
-        fog = (.24, .17, .09, 0)[i] * (.2 + 1.3 * mist) * np.exp(-np.abs(y - ridge[None, :] + .006) / (.16 * size))
-        ink = pick(fog > tone, ramp(x * 0, "#a9bcbc"), ink)
-        tone = np.maximum(tone, fog)
-    return tone, ink
-
-
 def peaks(x, y):
     """Light theme: tone is darkness."""
     rng = np.random.default_rng(4)
@@ -334,6 +296,6 @@ def peaks(x, y):
 
 
 SCENES = {f.__name__: f for f in (horizon, aurora, contours, contours_blue, dunes, desert_eclipse,
-                                  mountain_city, pines, peaks)}
+                                  mountain_city, peaks)}
 # Scenes that reach the header, with the height of their chat veil in percent. Patterns need it all the way up.
 TALL = {"aurora": 100, "mountain_city": 100, "contours": 170, "contours_blue": 170}

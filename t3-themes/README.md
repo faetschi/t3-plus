@@ -12,7 +12,6 @@ Themes for T3 Code. Each theme is a folder with its theme `.json` and the `.png`
 | [Topo Midnight](topo_midnight/) | Map contour lines, ice blue on midnight blue. | <img src="topo_midnight/preview.png" width="360" alt="Topo Midnight"> |
 | [Crimson Eclipse](crimson_eclipse/) | A solar eclipse over wind-blown desert dunes. | <img src="crimson_eclipse/preview.png" width="360" alt="Crimson Eclipse"> |
 | [Mountain City](mountain_city/) | A river city at night, seen from a hillside, in muted coloured lights. | <img src="mountain_city/preview.png" width="360" alt="Mountain City"> |
-| [Misty Pines](misty_pines/) | Moonlit pine forest in low fog. | <img src="misty_pines/preview.png" width="360" alt="Misty Pines"> |
 | [Paper Dunes](paper_dunes/) | Terracotta desert dunes and a soft sun on warm paper. Light theme. | <img src="paper_dunes/preview.png" width="360" alt="Paper Dunes"> |
 | [Paper Peaks](paper_peaks/) | A snow-capped mountain above a sea of clouds, indigo and rose on cool paper. Light theme. | <img src="paper_peaks/preview.png" width="360" alt="Paper Peaks"> |
 
