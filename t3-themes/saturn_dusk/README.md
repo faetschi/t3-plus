@@ -1,0 +1,22 @@
+# Saturn Dusk
+
+A ringed planet over a purple nebula, peach and mint on dark plum. Dark mode only. Web and desktop only.
+
+![Saturn Dusk](preview.png)
+
+## Install
+
+1. Copy `saturn-dusk.json` and `saturn-dusk.png` into the themes folder on the machine running T3 Code:
+   - Windows: `%USERPROFILE%\.t3\userdata\themes`
+   - macOS / Linux: `~/.t3/userdata/themes`
+2. In a T3 Code chat on that machine, with full access, send: `Set my T3 Code theme to saturn-dusk, dark mode`
+
+Don't use the theme import in Settings. It takes only the `.json`, so the background is lost.
+
+## Rebuild
+
+Edit colours in the `.json` or the `saturn` scene in [`../scenes.py`](../scenes.py), then from this folder:
+
+```
+python ../build.py saturn-dusk.json . --scene saturn
+```

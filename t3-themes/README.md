@@ -2,20 +2,18 @@
 
 Themes for T3 Code. Each theme is a folder with its theme `.json` and the `.png` background that T3 Code loads for it.
 
-## Drafts
+## Themes
 
-| Theme | Scene | Look | Preview |
-|---|---|---|---|
-| [Crimson Eclipse](crimson-eclipse/) | `eclipse` | Solar eclipse, ember orange on near-black red | <img src="crimson-eclipse/preview.png" width="360" alt="Crimson Eclipse"> |
-| [Aurora Fjord](aurora-fjord/) | `aurora` | Green to violet northern lights over ridges, dark teal | <img src="aurora-fjord/preview.png" width="360" alt="Aurora Fjord"> |
-| [Synthwave Grid](synthwave-grid/) | `synthwave` | Striped sun and neon grid, pink on indigo | <img src="synthwave-grid/preview.png" width="360" alt="Synthwave Grid"> |
-| [Moonlit Waves](moonlit-waves/) | `waves` | Woodblock-style sea under a cream moon, navy | <img src="moonlit-waves/preview.png" width="360" alt="Moonlit Waves"> |
-| [Saturn Dusk](saturn-dusk/) | `saturn` | Ringed planet and nebula, peach and mint on plum | <img src="saturn-dusk/preview.png" width="360" alt="Saturn Dusk"> |
-| [Topo Forest](topo-forest/) | `contours` | Map contour lines, lime on forest green | <img src="topo-forest/preview.png" width="360" alt="Topo Forest"> |
-| [Paper Dunes](paper-dunes/) | `dunes` | Terracotta dunes on warm paper, light theme | <img src="paper-dunes/preview.png" width="360" alt="Paper Dunes"> |
-| [Neon Harbor](neon-harbor/) | `city` | City windows at night, amber and cyan on midnight blue | <img src="neon-harbor/preview.png" width="360" alt="Neon Harbor"> |
+| Theme | Look | Preview |
+|---|---|---|
+| [JetBrains Horizon](jetbrains_horizon/) | JetBrains New UI colours with a dithered horizon, dark and light. | [Screenshot](jetbrains_horizon/) |
+| [Aurora Fjord](aurora_fjord/) | Green to violet northern lights over dark ridges, with muted teal controls. | <img src="aurora_fjord/preview.png" width="360" alt="Aurora Fjord"> |
+| [Saturn Dusk](saturn_dusk/) | A ringed planet over a purple nebula, peach and mint on dark plum. | <img src="saturn_dusk/preview.png" width="360" alt="Saturn Dusk"> |
+| [Topo Forest](topo_forest/) | Map contour lines, lime on forest green, with grey JetBrains-style controls. | <img src="topo_forest/preview.png" width="360" alt="Topo Forest"> |
+| [Topo Midnight](topo_midnight/) | Map contour lines in ice blue on midnight blue. | <img src="topo_midnight/preview.png" width="360" alt="Topo Midnight"> |
+| [Paper Dunes](paper_dunes/) | Terracotta desert dunes and a hazy sun on warm paper. | <img src="paper_dunes/preview.png" width="360" alt="Paper Dunes"> |
 
-Each one has a single appearance, dark unless noted. Install them like [JetBrains Horizon](jetbrains_horizon/#install), using the theme's own id.
+Previews are mock-ups rendered with each theme's own CSS and colours.
 
 ## Make a background for any theme
 

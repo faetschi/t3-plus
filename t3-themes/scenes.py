@@ -69,21 +69,6 @@ def horizon(x, y):
     return np.where(e > 0, halo, land + beam) + rim + sun, None
 
 
-def eclipse(x, y):
-    dx, dy, r = x - .855, y - .25, .074
-    d, ang = np.hypot(dx, dy), np.arctan2(dy, dx)
-    out = np.maximum(d - r, 0)
-    rays = fbm(np.cos(ang) * 4 + 9, np.sin(ang) * 4 + 9 + d * 3)
-    corona = np.exp(-out / (.012 + .085 * smooth(.35, .75, rays))) * (.45 + .6 * rays)
-    bead = 2 * np.exp(-np.hypot(dx + r * .73, dy - r * .73) / .011)
-    sky = np.where(d > r, corona + np.exp(-out / .0022), 0) + bead
-    warp = fbm(x * 5, y * 9)
-    clouds = smooth(.40, .75, fbm(x * 6 + 2 * warp, y * 26 + warp)) * np.exp(-np.maximum(y - .04, 0) / .035)
-    clouds = clouds * (.45 + .30 * np.exp(-np.abs(dx) / .20))
-    tone = np.where(d > r - .002, np.maximum(sky, clouds) + stars(x, y, 45), 0)
-    return tone, ramp(np.clip(tone, 0, 1), "#a3271d", "#f2542d", "#ffb067", "#fff0d2")
-
-
 def aurora(x, y):
     tone, high = np.zeros_like(x), np.zeros_like(x)
     for i, (base, power) in enumerate([(.25, .55), (.19, 1.0)]):
@@ -103,56 +88,6 @@ def aurora(x, y):
         body = lit * snow + .75 * np.exp(-np.maximum(depth, 0) / .0022)
         tone = np.where(depth > 0, body, tone)
         ink = pick(depth > 0, ramp(np.clip(depth / .08, 0, 1), "#bff5e6", "#3f9c97"), ink)
-    return tone, ink
-
-
-def synthwave(x, y):
-    H0 = .165
-    dx, dy, r = x - .865, y - .235, .100
-    disc = np.hypot(dx, dy) < r
-    gap = np.clip((.262 - y) / .10, 0, 1)             # stripes widen towards the horizon
-    cut = (y < .262) & ((y / .0165) % 1 < .12 + .5 * gap)
-    glow = .42 * np.exp(-np.maximum(np.hypot(dx, dy) - r, 0) / .035)
-    tone = np.where(disc, np.where(cut, 0, .62 + .5 * smooth(.16, .34, y)), glow)
-    tone = np.maximum(tone, stars(x, y, 45, .25) * ~disc)
-    ink = ramp(np.clip((y - .15) / .19, 0, 1), "#ff2e88", "#ff5f7a", "#ffb35c", "#ffe27a")
-    ridge = H0 + .10 * smooth(.30, .02, x) * fbm(x * 18, x * 0 + 5, 5) + .03 * fbm(x * 14, x * 0 + 8, 5) * smooth(.98, .7, x)
-    hill = (y < ridge) & (y > H0)
-    tone = np.where(hill, .07 + .85 * np.exp(-(ridge - y) / .0022) + .22 * np.exp(-(y - H0) / .012), tone)
-    ink = pick(hill, ramp(x * 0, "#a96bff"), ink)
-    below = np.maximum(H0 - y, 1e-4)
-    z = .06 / below                                   # perspective depth
-    u = (x - .5) * z * 16
-    across = np.abs((u + .5) % 1 - .5) / (z * 16)     # distance to the nearest line, in pane widths
-    rows = 7 * z
-    along = np.abs((rows + .5) % 1 - .5) / (rows / below)
-    fade = smooth(0, .05, below)
-    lines = np.maximum(across < .0008 + .0009 * below / H0, along < .0006 + .0010 * below / H0) * (.35 + .65 * fade)
-    floor = lines + .10 * np.exp(-below / .05) + .9 * np.exp(-below / .003)
-    tone = np.where(y <= H0, floor, tone)
-    ink = pick(y <= H0, ramp(np.clip(below / H0, 0, 1), "#ff5fc4", "#c65bff", "#5b8cff"), ink)
-    return tone, ink
-
-
-def waves(x, y):
-    dx, dy = x - .85, y - .345
-    d = np.hypot(dx, dy)
-    tone = np.where(d < .042, .80 + .3 * fbm(x * 40, y * 40), .34 * np.exp(-np.maximum(d - .042, 0) / .035))
-    tone = np.maximum(tone, stars(x, y, 35, .28))
-    ink = ramp(np.clip(d / .10, 0, 1), "#fff3cf", "#fff3cf", "#8fb8ff")
-    for i in range(6):                                # back to front
-        k, amp = 9 - i * 1.05, .016 + .011 * i
-        phase = i * 1.7 + .8 * np.sin(x * 5 + i)
-        swell = (1 - np.abs(np.sin(x * k + phase))) ** 1.6
-        side = .55 + .75 * smooth(.12, .42, np.abs(x - .5))
-        crest = .215 - .036 * i + amp * swell * side + .006 * fbm(x * 22, x * 0 + i)
-        depth = np.maximum(crest - y, 0)
-        foam = smooth(.38, .62, fbm(x * 70, y * 70 + i * 9)) * np.exp(-depth / (.004 + .014 * swell)) * 1.2
-        stripe = .5 + .5 * np.cos(depth / (.0085 + .0012 * i) * 2 * np.pi)
-        body = (.05 + .50 * stripe ** 3) * np.exp(-depth / .045) + np.exp(-depth / .0022) + foam
-        inside = y < crest
-        tone = np.where(inside, body, tone)
-        ink = pick(inside, ramp(np.clip(foam + np.exp(-depth / .006), 0, 1), "#2b78e4", "#63b3ff", "#eaf7ff"), ink)
     return tone, ink
 
 
@@ -185,7 +120,7 @@ def saturn(x, y):
     return np.where(moon, lit, tone), pick(moon, ramp(lit, "#5ac8c8", "#d5fff0"), ink)
 
 
-def contours(x, y):
+def contours(x, y, colours=("#1f8a5b", "#4fd07a", "#b9f25a", "#f6ff9a")):
     warp = fbm(x * 2.2, y * 2.2, 3)
     h = fbm(x * 3.4 + 1.3 * warp + 2, y * 3.4 + 1.1 * warp + 5, 3)
     gy, gx = np.gradient(h)
@@ -196,13 +131,18 @@ def contours(x, y):
     line = np.where(major, off < 2.6, (off < 1.7) * .85)
     t = np.clip((h - .25) / .5, 0, 1)
     tone = np.maximum(line, .26 * smooth(.50, .95, t)) * smooth(.46, .22, y + .10 * (warp - .5))
-    return tone, ramp(t, "#1f8a5b", "#4fd07a", "#b9f25a", "#f6ff9a")
+    return tone, ramp(t, *colours)
+
+
+def contours_blue(x, y):
+    return contours(x, y, ("#2a5fc4", "#4a94f0", "#7cc8ff", "#d6f0ff"))
 
 
 def dunes(x, y):
     d = np.hypot(x - .84, y - .33)
-    tone = np.where(d < .048, 1, .20 * np.exp(-np.maximum(d - .048, 0) / .05))
-    ink = ramp(np.clip(d / .12, 0, 1), "#e8622c", "#e8622c", "#eba65a")
+    disc = .30 + .30 * smooth(.285, .375, y)          # hazy sun, thinning towards the ground
+    tone = np.where(d < .042, disc, .11 * np.exp(-np.maximum(d - .042, 0) / .045))
+    ink = ramp(np.clip(d / .12, 0, 1), "#e89a63", "#e89a63", "#ecbc85")
     for i in range(5):                                # back to front
         base, amp, k = .225 - .043 * i, .030 + .010 * i, 5.4 - .55 * i
         wave = x * k + i * 2.3 + .5 * np.sin(x * 3 + i)
@@ -220,37 +160,4 @@ def dunes(x, y):
     return tone, ink
 
 
-def city(x, y):
-    rng = np.random.default_rng(21)
-    side = smooth(.10, .42, np.abs(x[0] - .5))
-    WATER = .055
-    up = np.abs(y - WATER) + WATER                    # mirror the skyline into the water
-    haze = (.16 + .42 * side) * np.exp(-np.maximum(up - .07, 0) / .085) * (.6 + .8 * fbm(x * 4, up * 9))
-    tone = np.maximum(haze, stars(x, y, 40, .30))
-    ink = ramp(np.clip((up - .05) / .25, 0, 1), "#ff7a9c", "#a56bff", "#4f8dff")
-    w = x.shape[1]
-    for layer, (lo, hi, height, body) in enumerate([(.014, .030, .23, .10), (.024, .050, .15, 0)]):
-        left = 0.0
-        while left < 1:
-            width = rng.uniform(lo, hi)
-            c0, c1 = int(left * w), min(int((left + width) * w), w)
-            left += width + rng.choice([0, 0, .004])
-            if c1 - c0 < 12:
-                continue
-            top = WATER + .02 + height * rng.uniform(.35, 1) * (.35 + .75 * side[(c0 + c1) // 2])
-            s = np.s_[:, c0:c1]
-            inside = up[s] < top
-            cols, rows = np.arange(c1 - c0), np.floor((top - up[s]) * w).astype(int)
-            pitch_x, pitch_y = (13, 16) if layer else (9, 12)
-            lit = rng.random((400, 60)) < (.30 if layer else .16)
-            on = lit[np.clip(rows // pitch_y, 0, 399), np.clip(cols // pitch_x, 0, 59)[None, :]]
-            pane = on & (rows % pitch_y > pitch_y - (10 if layer else 7)) & (cols % pitch_x > pitch_x - (8 if layer else 6))[None, :] & (rows > 8)
-            edge = (rows < 3) * .55
-            tone[s] = np.where(inside, np.maximum(np.maximum(pane * .95, edge), body), tone[s])
-            warm = ramp(np.array(rng.random()), "#ff9a3c", "#ffb454", "#ffd27a", "#ff7a9c", "#5fd8ff")
-            ink[s] = pick(inside, pick(rows < 6, ramp(np.array(0.), "#6f8df0"), warm if layer else warm * .8), ink[s])
-    ripple = .30 + .70 * smooth(.40, .62, fbm(x * 14, y * 190, 2))
-    return np.where(y < WATER, tone * ripple * .75, tone), ink
-
-
-SCENES = {f.__name__: f for f in (horizon, eclipse, aurora, synthwave, waves, saturn, contours, dunes, city)}
+SCENES = {f.__name__: f for f in (horizon, aurora, saturn, contours, contours_blue, dunes)}
