@@ -26,7 +26,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from scenes import SCENES, smooth
+from scenes import SCENES, TALL, smooth
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("theme", type=Path, help="theme JSON to build on")
@@ -44,9 +44,10 @@ W, H = 2400, 1200
 
 
 def draw(scene):
-    x, y = np.meshgrid((np.arange(W) + .5) / W, (H - np.arange(H) - .5) / W)
+    h = 1680 if scene in TALL else H
+    x, y = np.meshgrid((np.arange(W) + .5) / W, (h - np.arange(h) - .5) / W)
     tone, ink = SCENES[scene](x, y)
-    tone = np.clip(tone * smooth(.5, .40, y), 0, 1)   # nothing reaches the top edge
+    tone = np.clip(tone * smooth(h / W, h / W - .10, y), 0, 1)   # nothing reaches the top edge
     assert tone[0].max() < 1 / 255
     return tone, ink
 
@@ -127,9 +128,10 @@ if ink is not None:
     ink = canvas + (ink - canvas) * bright
     ink = np.maximum(ink, canvas) if dark else np.minimum(ink, canvas)
     buf = io.BytesIO()
-    small = Image.fromarray((ink * 255).round().astype("uint8")).resize((W // 4, H // 4), Image.BOX)
+    small = Image.fromarray((ink * 255).round().astype("uint8")).resize((W // 4, tone.shape[0] // 4), Image.BOX)
     small.save(buf, "WEBP", quality=80)
     ink_url = "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode()
+    reach = TALL.get(args.scene, 100)
     veil = lambda pct: f"color-mix(in srgb, var(--background) {pct:g}%, transparent)"
     blend, cap, dots = ("screen", "darken", "contrast(300)") if dark else ("multiply", "lighten", "contrast(300) invert(1)")
     css = f"""/* Dithered {label}, after dithercn (github.com/opencoredev/dithercn, Bayer 8x8). */
@@ -149,10 +151,11 @@ if ink is not None:
   filter: {dots};
   mix-blend-mode: {blend};
 }}
-/* Ink colours under a soft, round veil of canvas colour behind the composer and messages. */
+/* Ink colours under a soft veil of canvas colour: round behind the chat, fading out under the header. */
 [data-workspace-area="conversation"]::after {{
   background:
-    radial-gradient(36rem 100% at 50% 100%, {veil(100 - args.centre)} 62%, {veil(78)} 78%, transparent 104%),
+    radial-gradient(36rem {reach}% at 50% 100%, {veil(100 - args.centre)} 62%, {veil(78)} 78%, transparent 104%),
+    linear-gradient(var(--background), transparent 7rem),
     url("{ink_url}") bottom / max(100%, 60rem) auto no-repeat,
     var(--background);
   mix-blend-mode: {cap};

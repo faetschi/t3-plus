@@ -1,6 +1,7 @@
 """Background scenes for build.py.
 
-A scene takes x (0 to 1) and y (0 to 0.5, up from the bottom), both in pane widths, and returns:
+A scene takes x (0 to 1) and y (up from the bottom, to 0.5 or to 0.7 for TALL scenes), both in
+pane widths, and returns:
   tone: dot density, 0 to 1
   ink:  dot colour as RGB 0 to 1, or None for white
 Keep focal points near x = 0.15 or 0.85: the middle is dimmed for the chat.
@@ -42,10 +43,10 @@ def pick(mask, a, b):
     return np.where(mask[..., None], a, b)
 
 
-def stars(x, y, count, floor=.2, seed=3):
+def stars(x, y, count, floor=.2, seed=3, ceil=.46):
     rng, out = np.random.default_rng(seed), np.zeros_like(x)
     h, w = x.shape
-    for sx, sy, r in zip(rng.random(count), rng.uniform(floor, .46, count), rng.choice([1, 1, 2], count)):
+    for sx, sy, r in zip(rng.random(count), rng.uniform(floor, ceil, count), rng.choice([1, 1, 2], count)):
         col, row = int(sx * w), int(h - sy * w)
         out[max(row - r, 0):row + r + 1, max(col - r, 0):col + r + 1] = 1
     return out
@@ -79,8 +80,10 @@ def aurora(x, y):
         band = np.where(up > 0, np.exp(-np.maximum(up, 0) / .075), np.exp(np.minimum(up, 0) / .007)) * rays * power * sides
         high = np.where(band > tone, np.clip(up / .16, 0, 1), high)
         tone = np.maximum(tone, band)
-    tone = np.maximum(tone, stars(x, y, 50))
+    tone = tone * smooth(.5, .40, y)
     ink = ramp(high, "#5dffb0", "#38e0d0", "#6d8dff", "#b07cff")
+    sky = stars(x, y, 50) + stars(x, y, 26, .40, 9, .66) > 0
+    tone, ink = np.where(sky, 1, tone), pick(sky, ramp(x * 0, "#86a3ab"), ink)
     for base, amp, freq, lit in [(.07, .15, 5, .30), (.005, .13, 8, .16)]:
         ridge = base + amp * fbm(x * freq + base * 90, x * 0 + 3, 6)
         depth = ridge - y
@@ -89,35 +92,6 @@ def aurora(x, y):
         tone = np.where(depth > 0, body, tone)
         ink = pick(depth > 0, ramp(np.clip(depth / .08, 0, 1), "#bff5e6", "#3f9c97"), ink)
     return tone, ink
-
-
-def saturn(x, y):
-    dx, dy, r = x - .85, y - .235, .080
-    d = np.hypot(dx, dy)
-    c, s = np.cos(np.radians(-18)), np.sin(np.radians(-18))
-    a, b = dx * c + dy * s, -dx * s + dy * c          # ring plane axes
-    nz = np.sqrt(np.clip(1 - (d / r) ** 2, 0, 1))
-    light = np.clip(-.62 * dx / r + .55 * dy / r + .56 * nz, 0, 1)
-    bands = .80 + .28 * np.sin((b / r + .10 * a / r * a / r) * 17 + 1.5 * fbm(x * 12, y * 60))
-    planet = .03 + 1.05 * light * bands
-    q = np.hypot(a, b / .27) / r
-    grooves = .55 + .45 * np.sin(q * 34) * np.sin(q * 11)
-    ring = ((q > 1.32) & (q < 2.25) & ~((q > 1.84) & (q < 1.93))) * (.30 + .60 * grooves)
-    ring = ring * (1 - .85 * ((d < r * 1.02) & (b > 0)))
-    shadow = (a > 0) & (b > 0) & (a < r * 1.45)
-    ring = np.where(shadow, ring * .35, ring)
-    front = (ring > 0) & ((d > r) | (b < 0))
-    warp = fbm(x * 4, y * 6)
-    dust = .55 * smooth(.42, .80, fbm(x * 5 + 2 * warp, y * 11 + 2 * warp)) * np.exp(-np.maximum(y - .05, 0) / .07)
-    tone = np.maximum(dust, stars(x, y, 70, .12))
-    ink = ramp(np.clip(warp * 1.4 - .2, 0, 1), "#7a5cff", "#c86bd8", "#ff8fa8")
-    tone, ink = np.where(d < r, planet, tone), pick(d < r, ramp(light, "#b8456f", "#ff8c78", "#ffd9a8"), ink)
-    tone = np.where(front, ring, tone)
-    ink = pick(front, ramp(np.clip((q - 1.3) / .95, 0, 1), "#ffe9c4", "#8ff0d0", "#5ac8c8"), ink)
-    mx, my, mr = x - .13, y - .30, .020
-    moon = np.hypot(mx, my) < mr
-    lit = np.clip(.62 * mx / mr + .3 * my / mr + .6, 0, 1)
-    return np.where(moon, lit, tone), pick(moon, ramp(lit, "#5ac8c8", "#d5fff0"), ink)
 
 
 def contours(x, y, colours=("#1f8a5b", "#4fd07a", "#b9f25a", "#f6ff9a")):
@@ -130,7 +104,7 @@ def contours(x, y, colours=("#1f8a5b", "#4fd07a", "#b9f25a", "#f6ff9a")):
     major = np.round(level) % 5 == 0
     line = np.where(major, off < 2.6, (off < 1.7) * .85)
     t = np.clip((h - .25) / .5, 0, 1)
-    tone = np.maximum(line, .26 * smooth(.50, .95, t)) * smooth(.46, .22, y + .10 * (warp - .5))
+    tone = np.maximum(line, .11 * smooth(.55, .95, t)) * smooth(.70, .52, y + .06 * (warp - .5))
     return tone, ramp(t, *colours)
 
 
@@ -151,11 +125,9 @@ def dune_layers(x, y, count=5):
 
 
 def dunes(x, y):
-    dx, dy = x - .84, y - .33
-    d = np.hypot(dx, dy)
+    d = np.hypot(x - .84, y - .33)
     disc = .42 + .32 * smooth(.285, .375, y)          # hazy sun, thinning towards the ground
-    beams = smooth(.35, .95, np.cos(np.arctan2(dy, dx) * 14 + .5)) * smooth(.050, .062, d) * np.exp(-d / .075)
-    tone = np.where(d < .044, disc, .15 * np.exp(-np.maximum(d - .044, 0) / .045) + .32 * beams)
+    tone = np.where(d < .044, disc, .15 * np.exp(-np.maximum(d - .044, 0) / .045))
     ink = ramp(np.clip(d / .14, 0, 1), "#e68a4e", "#e68a4e", "#ebb274")
     for i, inside, depth, face, ripple in dune_layers(x, y):
         shade = face * (.62 * np.exp(-depth / .09) + .06) + (1 - face) * (.05 + .20 * ripple ** 4 * np.exp(-depth / .10))
@@ -193,8 +165,12 @@ def mountain_city(x, y):
     side = smooth(.10, .42, np.abs(x[0] - .5))
     shore = .045 + .055 * smooth(.58, .80, x)
     glow = (.10 + .30 * side) * np.exp(-np.maximum(y - .20, 0) / .055) * (.5 + .9 * fbm(x * 4, y * 9))
-    tone = np.maximum(glow, stars(x, y, 30, .36))
+    along = np.clip((x - .150) / .085, 0, 1)          # shooting star, tail up to the right
+    streak = (x > .150) & (x < .235) & (np.abs(y - .425 - .038 * along) < .0009)
+    sky = stars(x, y, 30, .36) + stars(x, y, 46, .38, 9, .66) > 0
+    tone = np.where(sky, 1, np.maximum(glow * smooth(.5, .40, y), streak * (1 - along) ** .8))
     ink = ramp(np.clip((y - .12) / .22, 0, 1), "#c98a78", "#8f74a8", "#5a78a8")
+    ink = pick(sky, ramp(x * 0, "#8d98b0"), pick(streak, ramp(x * 0, "#c9d3e6"), ink))
     lights = ("#e8a650", "#e8708a", "#4fc4bc", "#6f98f0", "#b07ae0", "#ecd08c", "#5fc48a")
     layers = [(.190, .012, .026, .15, .20, 9, 12, 0.), (.130, .020, .036, .17, 0., 12, 16, .30),
               (.070, .028, .048, .13, 0., 16, 20, .34)]
@@ -242,6 +218,19 @@ def mountain_city(x, y):
         fog = (.10 + .14 * fbm(x * 6, y * 20)) * np.exp(-np.abs(y - base + .02) / .018) * (.3 + .7 * side)
         ink = pick(fog > tone, ramp(np.clip(y * 5, 0, 1), "#7f7f9c", "#a8808c"), ink)
         tone = np.maximum(tone, fog)
+    # one tower with a red sign: the character for mountain
+    left, right, top = .058, .100, .312
+    inside = (x > left) & (x < right) & (y < top)
+    cols, rows = ((x - left) * w).astype(int), ((top - y) * w).astype(int)
+    lit = rng.random((80, 12)) < .30
+    panes = lit[np.clip(rows // 16, 0, 79), np.clip(cols // 13, 0, 11)] & (rows % 16 > 6) & (cols % 13 > 4) & (rows > 92)
+    edges = (rows < 4) | (np.minimum(x - left, right - x) < .0016)
+    u, v = (x - .079) / .030 + .5, (y - .291) / .030 + .5
+    upright = lambda at, high: (np.abs(u - at) < .065) & (v > .10) & (v < high)
+    sign = upright(.5, .98) | upright(.10, .64) | upright(.90, .64) | ((np.abs(v - .15) < .065) & (np.abs(u - .5) < .465))
+    glare = .16 * np.exp(-np.hypot(u - .5, v - .5) * 2.2)
+    tone = np.where(inside, np.maximum.reduce([sign * 1., panes * .9, edges * .45, glare]), tone)
+    ink = pick(inside, pick(rows < 92, ramp(x * 0, "#cc4a41"), ramp(x * 0, "#d8b98a")), ink)
     # river: each column carries the average light above it, broken up by ripples
     water, band = y < shore, (y > shore) & (y < shore + .13)
     column = (tone * band).sum(0) / band.sum(0)
@@ -261,27 +250,11 @@ def mountain_city(x, y):
     bridge = lines | towers
     tone = np.where(bridge, .95, np.where(hangers, .45, tone))
     ink = pick(bridge | hangers, ramp(x * 0, "#e0b070"), ink)
-    # dark wooded slope and a lit pavilion in the foreground
-    ridge = .165 * smooth(.34, -.04, x) + .018 * fbm(x * 40, x * 0 + 2, 5) - .014
+    # dark wooded slope in the foreground
+    ridge = .105 * smooth(.34, -.04, x) + .018 * fbm(x * 40, x * 0 + 2, 5) - .014
     slope = y < ridge
     leaves = .55 * np.exp(-np.maximum(ridge - y, 0) / .0018)
     tone, ink = np.where(slope, leaves, tone), pick(slope, ramp(x * 0, "#5f7f86"), ink)
-    for n in range(9):                                # lanterns along the path down
-        lamp = np.hypot(x - .135 - .016 * n, y - .048 + .0052 * n + .003 * np.sin(n * 1.7))
-        tone = np.maximum(tone, np.where(lamp < .0019, .95, .28 * np.exp(-lamp / .003) * (lamp < .009)))
-        ink = pick(lamp < .009, ramp(x * 0, "#e8a55a"), ink)
-    px, floor = x - .085, .050
-    for lift, half in ((0, .036), (.0215, .023)):
-        h = y - floor - lift
-        body = (np.abs(px) < half * .72) & (h > 0) & (h < .0125)
-        posts = np.abs((px / half * 3.2 + .5) % 1 - .5) < .13
-        out = np.minimum(np.abs(px) / half, 1)
-        eave = .0115 + .009 * (1 - out) ** 1.6 + .003 * out ** 6  # upturned corners
-        roof = (np.abs(px) < half) & (h < eave) & (h > eave - .0045)
-        tone = np.where(body, np.where(posts, 0, .72), tone)
-        ink = pick(body, ramp(x * 0, "#e8a55a"), ink)
-        tone = np.where(roof, .55, tone)
-        ink = pick(roof, ramp(x * 0, "#c97a5a"), ink)
     grey = ink.mean(-1, keepdims=True)
     return tone, grey + (ink - grey) * .90            # muted, so the chat stays the focus
 
@@ -360,5 +333,7 @@ def peaks(x, y):
     return tone, ink
 
 
-SCENES = {f.__name__: f for f in (horizon, aurora, saturn, contours, contours_blue, dunes, desert_eclipse,
+SCENES = {f.__name__: f for f in (horizon, aurora, contours, contours_blue, dunes, desert_eclipse,
                                   mountain_city, pines, peaks)}
+# Scenes that reach the header, with the height of their chat veil in percent. Patterns need it all the way up.
+TALL = {"aurora": 100, "mountain_city": 100, "contours": 170, "contours_blue": 170}

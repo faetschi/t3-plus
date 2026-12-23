@@ -1,6 +1,6 @@
 # Mountain City
 
-A river city at night, seen from a hillside pavilion, in muted coloured lights. Buttons, panels and sidebar stay neutral grey. Dark mode only. Web and desktop only.
+A river city at night, seen from a hillside, in muted coloured lights. Buttons, panels and sidebar stay neutral grey. Dark mode only. Web and desktop only.
 
 ![Mountain City](preview.png)
 
