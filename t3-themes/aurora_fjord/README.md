@@ -1,6 +1,6 @@
 # Aurora Fjord
 
-Green to violet northern lights over dark ridges, with muted teal controls. Dark mode only. Web and desktop only.
+Green to violet northern lights over dark ridges. Buttons, panels and sidebar stay neutral grey. Dark mode only. Web and desktop only.
 
 ![Aurora Fjord](preview.png)
 

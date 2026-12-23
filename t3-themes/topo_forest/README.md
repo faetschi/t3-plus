@@ -1,6 +1,6 @@
 # Topo Forest
 
-Map contour lines, lime on forest green, with grey JetBrains-style controls. Dark mode only. Web and desktop only.
+Map contour lines, lime on forest green. Buttons, panels and sidebar stay neutral grey. Dark mode only. Web and desktop only.
 
 ![Topo Forest](preview.png)
 

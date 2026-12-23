@@ -1,6 +1,6 @@
 # Paper Dunes
 
-Terracotta desert dunes and a hazy sun on warm paper. Light mode only. Web and desktop only.
+Terracotta desert dunes and a soft sun on warm paper. Light mode only. Web and desktop only.
 
 ![Paper Dunes](preview.png)
 

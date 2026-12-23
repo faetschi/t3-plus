@@ -1,6 +1,6 @@
 # Saturn Dusk
 
-A ringed planet over a purple nebula, peach and mint on dark plum. Dark mode only. Web and desktop only.
+A ringed planet over a purple nebula. Buttons, panels and sidebar stay neutral grey. Dark mode only. Web and desktop only.
 
 ![Saturn Dusk](preview.png)
 
