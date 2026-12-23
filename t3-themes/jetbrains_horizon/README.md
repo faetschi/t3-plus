@@ -2,6 +2,8 @@
 
 JetBrains New UI colours with a dithered horizon behind the chat, dark and light. Web and desktop only.
 
+<img width="1654" height="909" alt="image" src="https://github.com/user-attachments/assets/345b1f50-878f-444a-b39b-1852ed3d9c2e" />
+
 ## Files
 
 - `jetbrains-horizon.json`: the theme
