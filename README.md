@@ -12,6 +12,14 @@ and nightly builds. Each one installs on its own.
 More extensions go in [`extensions/`](extensions/), whether they live in this
 repo or their own.
 
+## Themes
+
+| Theme | What it does |
+|---|---|
+| [`jetbrains_horizon`](t3-themes/jetbrains_horizon/) | JetBrains New UI colours with a dithered horizon behind the chat, dark and light. |
+
+Make a background for your own theme with [`t3-themes/build.py`](t3-themes/build.py).
+
 ## Install
 
 Each extension has its own install steps. Start with

@@ -1,0 +1,234 @@
+{
+  "version": 1,
+  "id": "jetbrains-horizon",
+  "name": "JetBrains Horizon",
+  "appearance": "light",
+  "colors": {
+    "canvas": "oklch(1 0 0)",
+    "chrome": "oklch(1 0 0)",
+    "toolbar": "oklch(1 0 0)",
+    "toolbarForeground": "oklch(0.199806 0.008602 264.36)",
+    "toolbarBorder": "oklch(0.9 0.014616 265.14)",
+    "toolbarControl": "oklch(0.95 0.010451 265.14)",
+    "toolbarControlForeground": "oklch(0.199806 0.008602 264.36)",
+    "toolbarControlHover": "oklch(0.91 0.012862 265.14)",
+    "surface": "oklch(0.964154 0 0)",
+    "surfaceRaised": "oklch(0.964154 0 0)",
+    "surfaceOverlay": "oklch(1 0 0)",
+    "text": "oklch(0 0 0)",
+    "textMuted": "oklch(0.557246 0.003952 264.528)",
+    "border": "oklch(0.866863 0 0)",
+    "input": "oklch(0.84 0.014616 265.14)",
+    "focus": "oklch(0.588265 0.198055 262.028)",
+    "accent": "oklch(0.588265 0.198055 262.028)",
+    "accentForeground": "oklch(0 0 0)",
+    "secondary": "oklch(0.94 0.01827 265.14)",
+    "secondaryForeground": "oklch(0.2 0.009135 265.14)",
+    "muted": "oklch(0.96 0.012789 265.14)",
+    "mutedForeground": "oklch(0.535499 0.00992 265.78)",
+    "placeholder": "oklch(0.527487 0.007856 267.764)",
+    "secondaryLabel": "oklch(0.557246 0.003952 264.528)",
+    "iconMuted": "oklch(0.557246 0.003952 264.528)",
+    "error": "oklch(0.589016 0.188768 28.73)",
+    "errorForeground": "oklch(0.509494 0.208583 28.513)",
+    "errorSurface": "oklch(0.96279 0.017982 14.097)",
+    "warning": "oklch(0.570716 0.118342 79.609)",
+    "warningForeground": "oklch(0.557046 0.158291 45.359)",
+    "warningSurface": "oklch(0.978777 0.018384 78.87)",
+    "update": "oklch(0.914478 0.03654 265.14)",
+    "updateForeground": "oklch(0.2 0.009135 265.14)",
+    "updateSurface": "oklch(0.91 0.020097 265.14)",
+    "accentSurface": "oklch(0.911322 0.042503 264.992)",
+    "accentSurfaceForeground": "oklch(0.2 0.009135 265.14)",
+    "messageSurface": "oklch(0.9 0.021924 265.14)",
+    "messageForeground": "oklch(0.2 0.009135 265.14)",
+    "messageAction": "oklch(0.588265 0.198055 262.028)",
+    "messageActionForeground": "oklch(0 0 0)",
+    "messageActionHover": "oklch(0.79 0.06 315.14)",
+    "codeBackground": "oklch(0.965 0.006431 265.14)",
+    "codeForeground": "oklch(0.199806 0.008602 264.36)",
+    "searchMatchBackground": "oklch(0.886276 0.114113 85.169)",
+    "searchMatchForeground": "oklch(0 0 0)",
+    "searchMatchActiveBackground": "oklch(0.886276 0.114113 85.169)",
+    "searchMatchActiveForeground": "oklch(0 0 0)",
+    "sidebar": "oklch(0.978932 0.002865 264.542)",
+    "sidebarForeground": "oklch(0.262152 0.028539 321.148)",
+    "sidebarMutedForeground": "oklch(0.525739 0.009327 264.488)",
+    "sidebarControlSurface": "oklch(0.93 0.012058 265.14)",
+    "sidebarRowHover": "oklch(0.909357 0.005843 264.531)",
+    "sidebarRowActive": "oklch(0.909357 0.005843 264.531)",
+    "sidebarRowSelected": "oklch(0.911322 0.042503 264.992)",
+    "sidebarBorder": "oklch(0.943464 0.005466 274.964)",
+    "terminalBackground": "oklch(1 0 0)",
+    "terminalForeground": "oklch(0.321093 0 0)",
+    "terminalCursor": "oklch(0.243535 0 0)",
+    "terminalSelection": "oklch(0.921904 0.039209 249.437)",
+    "terminalScrollbar": "oklch(0.949402 0.001332 286.374)",
+    "terminalScrollbarHover": "oklch(0.78 0.008039 265.14)"
+  },
+  "variants": {
+    "dark": {
+      "canvas": "oklch(0.239475 0.005899 271.165)",
+      "chrome": "oklch(0.239475 0.005899 271.165)",
+      "toolbar": "oklch(0.239475 0.005899 271.165)",
+      "toolbarForeground": "oklch(0.950945 0.013238 262.379)",
+      "toolbarBorder": "oklch(0.379475 0.020785 264.008)",
+      "toolbarControl": "oklch(0.329475 0.014862 264.008)",
+      "toolbarControlForeground": "oklch(0.950945 0.013238 262.379)",
+      "toolbarControlHover": "oklch(0.379475 0.018291 264.008)",
+      "surface": "oklch(0.319873 0.00452 247.968)",
+      "surfaceRaised": "oklch(0.319873 0.00452 247.968)",
+      "surfaceOverlay": "oklch(0.296326 0.006126 258.355)",
+      "text": "oklch(0.950945 0.013238 262.379)",
+      "textMuted": "oklch(0.649478 0.009941 264.258)",
+      "border": "oklch(0.296326 0.006126 258.355)",
+      "input": "oklch(0.402044 0.005535 214.358)",
+      "focus": "oklch(0.588265 0.198055 262.028)",
+      "accent": "oklch(0.588265 0.198055 262.028)",
+      "accentForeground": "oklch(0 0 0)",
+      "secondary": "oklch(0.339475 0.025982 264.008)",
+      "secondaryForeground": "oklch(0.95 0.012991 264.008)",
+      "muted": "oklch(0.299475 0.018187 264.008)",
+      "mutedForeground": "oklch(0.672642 0.014459 262.362)",
+      "placeholder": "oklch(1 0 0)",
+      "secondaryLabel": "oklch(0.649478 0.009941 264.258)",
+      "iconMuted": "oklch(0.649478 0.009941 264.258)",
+      "error": "oklch(0.637328 0.142868 13.82)",
+      "errorForeground": "oklch(0.702184 0.189226 22.228)",
+      "errorSurface": "oklch(0.301035 0.044297 11.206)",
+      "warning": "oklch(0.69409 0.097188 82.897)",
+      "warningForeground": "oklch(0.829017 0.171221 81.038)",
+      "warningSurface": "oklch(0.330858 0.041229 75.971)",
+      "update": "oklch(0.311065 0.051963 264.008)",
+      "updateForeground": "oklch(0.95 0.012991 264.008)",
+      "updateSurface": "oklch(0.379475 0.02858 264.008)",
+      "accentSurface": "oklch(0.387192 0.078209 263.458)",
+      "accentSurfaceForeground": "oklch(0.95 0.012991 264.008)",
+      "messageSurface": "oklch(0.399475 0.031178 264.008)",
+      "messageForeground": "oklch(0.95 0.012991 264.008)",
+      "messageAction": "oklch(0.588265 0.198055 262.028)",
+      "messageActionForeground": "oklch(0 0 0)",
+      "messageActionHover": "oklch(0.431065 0.06 314.008)",
+      "codeBackground": "oklch(0.274475 0.009146 264.008)",
+      "codeForeground": "oklch(0.950945 0.013238 262.379)",
+      "searchMatchBackground": "oklch(0.376974 0.06024 218.514)",
+      "searchMatchForeground": "oklch(0.990339 0.008411 325.64)",
+      "searchMatchActiveBackground": "oklch(0.376974 0.06024 218.514)",
+      "searchMatchActiveForeground": "oklch(1 0 0)",
+      "sidebar": "oklch(0.296326 0.006126 258.355)",
+      "sidebarForeground": "oklch(0.857808 0.008541 271.315)",
+      "sidebarMutedForeground": "oklch(0.684779 0.013609 263.21)",
+      "sidebarControlSurface": "oklch(0.339475 0.017148 264.008)",
+      "sidebarRowHover": "oklch(0.39037 0.008827 268.43)",
+      "sidebarRowActive": "oklch(0.39037 0.008827 268.43)",
+      "sidebarRowSelected": "oklch(0.387192 0.078209 263.458)",
+      "sidebarBorder": "oklch(0.296326 0.006126 258.355)",
+      "terminalBackground": "oklch(0.239475 0.005899 271.165)",
+      "terminalForeground": "oklch(0.801727 0.008689 271.307)",
+      "terminalCursor": "oklch(0.311065 0.051963 264.008)",
+      "terminalSelection": "oklch(0.392401 0.116216 262.204)",
+      "terminalScrollbar": "oklch(0.459475 0.011432 264.008)",
+      "terminalScrollbarHover": "oklch(0.539475 0.011432 264.008)"
+    }
+  },
+  "syntax": {
+    "light": {
+      "comment": {
+        "color": "#8c8c8c"
+      },
+      "string.escape": {
+        "color": "#0033b3",
+        "font_style": "normal",
+        "font_weight": 400
+      },
+      "number": {
+        "color": "#1750eb",
+        "font_style": "normal",
+        "font_weight": 400
+      },
+      "boolean": {
+        "color": "#0033b3"
+      },
+      "constant": {
+        "color": "#871094"
+      },
+      "keyword": {
+        "color": "#0033b3"
+      },
+      "keyword.declaration": {
+        "color": "#0033b3"
+      },
+      "keyword.import": {
+        "color": "#0033b3"
+      },
+      "operator": {
+        "color": "#0033b3"
+      },
+      "function": {
+        "color": "#00627a"
+      },
+      "type": {
+        "color": "#00627a"
+      },
+      "variable.special": {
+        "color": "#0033b3"
+      },
+      "property": {
+        "color": "#871094"
+      },
+      "tag": {
+        "color": "#0033b3"
+      },
+      "attribute": {
+        "color": "#0033b3"
+      },
+      "title": {
+        "color": "#0033b3",
+        "font_weight": 700
+      },
+      "emphasis": {
+        "font_style": "italic"
+      },
+      "emphasis.strong": {
+        "font_weight": 700
+      },
+      "text.literal": {
+        "color": "#067d17"
+      },
+      "diff.plus": {
+        "color": "#067d17"
+      },
+      "diff.minus": {
+        "color": "#cd0000"
+      },
+      "foreground": {
+        "color": "#000000"
+      }
+    },
+    "dark": {
+      "comment": {
+        "color": "#7a7e85"
+      },
+      "string.escape": {
+        "color": "#cf8e6d"
+      },
+      "string.regex": {
+        "color": "#d16969",
+        "font_style": "normal",
+        "font_weight": 400
+      },
+      "number": {
+        "color": "#279cb2",
+        "font_style": "normal",
+        "font_weight": 400
+      },
+      "boolean": {
+        "color": "#c48d69"
+      },
+      "variable.special": {
+        "color": "#c48d69"
+      }
+    }
+  },
+  "css": "/* Dithered horizon, after dithercn (github.com/opencoredev/dithercn, Bayer 8x8). */\n[data-workspace-area=\"conversation\"] { isolation: isolate; }\n[data-workspace-area=\"conversation\"]::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  z-index: -1;\n  pointer-events: none;\n  /* stars, threshold tile at half opacity, tone; contrast() turns the sum into hard dots */\n  background:\n    radial-gradient(circle at 1% 45%, #fff 1.2px, #0000 1.3px),\n    radial-gradient(circle at 8.3% 44%, #fff 1.2px, #0000 1.3px),\n    radial-gradient(circle at 9.6% 43%, #fff 1.2px, #0000 1.3px),\n    radial-gradient(circle at 14.6% 44.3%, #fff 1.2px, #0000 1.3px),\n    radial-gradient(circle at 6% 50%, #fff 1.2px, #0000 1.3px),\n    radial-gradient(circle at 10.4% 52.5%, #fff 1.2px, #0000 1.3px),\n    radial-gradient(circle at 9.5% 59.5%, #fff 1.2px, #0000 1.3px),\n    radial-gradient(circle at 3% 62.5%, #fff 1.2px, #0000 1.3px),\n    radial-gradient(circle at 2.4% 64%, #fff 1.2px, #0000 1.3px),\n    radial-gradient(circle at 15.2% 64%, #fff 1.2px, #0000 1.3px),\n    radial-gradient(circle at 4% 71%, #fff 1.2px, #0000 1.3px),\n    radial-gradient(circle at 93.4% 44.2%, #fff 1.2px, #0000 1.3px),\n    radial-gradient(circle at 96% 44%, #fff 1.2px, #0000 1.3px),\n    radial-gradient(circle at 81.7% 52%, #fff 1.2px, #0000 1.3px),\n    radial-gradient(circle at 93.4% 55.8%, #fff 1.2px, #0000 1.3px),\n    radial-gradient(circle at 88% 36%, #fff 1.2px, #0000 1.3px),\n    radial-gradient(circle at 12% 31%, #fff 1.2px, #0000 1.3px),\n    url(\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAQAAABuBnYAAAAAVklEQVR4nGP82dDMEMfQxDCVAUIzuTDYMTgz2DO4QDFTL8NkhrMMFxl6GSYxnGG4iKwCQjPdZ3jKsJBhKcN7hq8MGxm2glTA9NvBzIDoBZkFNcMexQwAaIceUeaqVPoAAAAASUVORK5CYII=\") 0 0 / 16px 16px,\n    var(--theme-background-image) bottom / max(100%, 60rem) auto no-repeat,\n    #000;\n  image-rendering: pixelated;\n  filter: contrast(300);\n  mix-blend-mode: screen;\n  /* First layer: soft, round dimming behind the composer and messages. The rest: dots brighten with tone. */\n  mask:\n    radial-gradient(36rem 100% at 50% 100%, rgb(0 0 0 / 3%) 62%, rgb(0 0 0 / 22%) 78%, #000 104%) intersect,\n    var(--theme-background-image) bottom / max(100%, 60rem) auto no-repeat,\n    linear-gradient(rgb(0 0 0 / 45%) 0 0);\n}\n:root:not(.dark) [data-workspace-area=\"conversation\"]::before {\n  filter: contrast(300) invert(1);\n  mix-blend-mode: multiply;\n}\n"
+}
