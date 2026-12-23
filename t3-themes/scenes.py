@@ -77,12 +77,12 @@ def aurora(x, y):
         up = y - line
         rays = .25 + 1.1 * smooth(.25, .8, fbm(x * 46 + 4 * i + up * 5, up * 2 + i * 7, 3))
         sides = .35 + .65 * smooth(.12, .40, np.abs(x - .5))
-        band = np.where(up > 0, np.exp(-np.maximum(up, 0) / .075), np.exp(np.minimum(up, 0) / .007)) * rays * power * sides
-        high = np.where(band > tone, np.clip(up / .16, 0, 1), high)
+        band = np.where(up > 0, np.exp(-np.maximum(up, 0) / .105), np.exp(np.minimum(up, 0) / .007)) * rays * power * sides
+        high = np.where(band > tone, np.clip(up / .22, 0, 1), high)
         tone = np.maximum(tone, band)
-    tone = tone * smooth(.5, .40, y)
+    tone = tone * smooth(.58, .42, y)
     ink = ramp(high, "#5dffb0", "#38e0d0", "#6d8dff", "#b07cff")
-    sky = stars(x, y, 50) + stars(x, y, 26, .40, 9, .66) > 0
+    sky = stars(x, y, 50) + stars(x, y, 26, .40, 9, .66) + stars(x, y, 16, .50, 12, .60) > 0
     tone, ink = np.where(sky, 1, tone), pick(sky, ramp(x * 0, "#86a3ab"), ink)
     for base, amp, freq, lit in [(.07, .15, 5, .30), (.005, .13, 8, .16)]:
         ridge = base + amp * fbm(x * freq + base * 90, x * 0 + 3, 6)
