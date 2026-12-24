@@ -297,5 +297,5 @@ def peaks(x, y):
 
 SCENES = {f.__name__: f for f in (horizon, aurora, contours, contours_blue, dunes, desert_eclipse,
                                   mountain_city, peaks)}
-# Scenes that reach the header, with the height of their chat veil in percent. Patterns need it all the way up.
-TALL = {"aurora": 100, "mountain_city": 100, "contours": 170, "contours_blue": 170}
+# Scenes that reach the header, with the size of their chat veil. Busy ones need it all the way up.
+TALL = {"aurora": "40rem 160%", "mountain_city": "36rem 100%", "contours": "36rem 170%", "contours_blue": "36rem 170%"}
