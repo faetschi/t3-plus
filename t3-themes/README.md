@@ -34,4 +34,4 @@ Example:
 python build.py my-theme.json out --image sunset.png --id my-theme --name "My Theme"
 ```
 
-The input theme needs the usual T3 Code fields (`id`, `name`, `appearance`, `colors`). The script only adds `css`.
+The input theme needs the usual T3 Code fields (`id`, `name`, `appearance`, `colors`). The script only adds `css`. Set the `error` and `warning` colours too (`error`, `errorForeground`, `errorSurface` and the same three for `warning`). T3 Code fills in missing ones from its pink T3 Chat theme, so red buttons can look grey.
