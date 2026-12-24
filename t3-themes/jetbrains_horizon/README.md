@@ -29,7 +29,7 @@ python ../build.py jetbrains-horizon.json out --centre 5 --dot 24
 ```
 
 - `--centre`: dots behind the chat, percent. 0 hides them. Default 3.
-- `--dot`: dot size in CSS pixels. Default 16.
+- `--dot`: size of the 8x8 dot tile in CSS pixels. Default 16, which is 2px dots.
 
 Then copy the two files from `out/` into the themes folder.
 
