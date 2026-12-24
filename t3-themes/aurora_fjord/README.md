@@ -20,5 +20,5 @@ Don't use the theme import in Settings. It takes only the `.json`, so the backgr
 Edit colours in the `.json` or the `aurora` scene in [`../scenes.py`](../scenes.py), then from this folder:
 
 ```
-python ../build.py aurora-fjord.json . --scene aurora
+python ../build.py aurora-fjord.json . --scene aurora --centre 1
 ```

@@ -131,7 +131,7 @@ if ink is not None:
     small = Image.fromarray((ink * 255).round().astype("uint8")).resize((W // 4, tone.shape[0] // 4), Image.BOX)
     small.save(buf, "WEBP", quality=80)
     ink_url = "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode()
-    reach = TALL.get(args.scene, 100)
+    reach = TALL.get(args.scene, "36rem 100%")
     veil = lambda pct: f"color-mix(in srgb, var(--background) {pct:g}%, transparent)"
     blend, cap, dots = ("screen", "darken", "contrast(300)") if dark else ("multiply", "lighten", "contrast(300) invert(1)")
     css = f"""/* Dithered {label}, after dithercn (github.com/opencoredev/dithercn, Bayer 8x8). */
@@ -154,7 +154,7 @@ if ink is not None:
 /* Ink colours under a soft veil of canvas colour: round behind the chat, fading out under the header. */
 [data-workspace-area="conversation"]::after {{
   background:
-    radial-gradient(36rem {reach}% at 50% 100%, {veil(100 - args.centre)} 62%, {veil(78)} 78%, transparent 104%),
+    radial-gradient({reach} at 50% 100%, {veil(100 - args.centre)} 62%, {veil(78)} 78%, transparent 104%),
     linear-gradient(var(--background), transparent 7rem),
     url("{ink_url}") bottom / max(100%, 60rem) auto no-repeat,
     var(--background);
